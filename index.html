@@ -414,6 +414,29 @@ h1, h2, h3, p, a, li, span { overflow-wrap: break-word; }
                 radial-gradient(560px 260px at 88% 100%, rgba(16,185,129,.10), transparent 60%); }
   .v4-glow .wrap { position: relative; }
   .floor-photo { width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid #dbe4ee; box-shadow: 0 18px 40px rgba(10,30,51,.16); margin: 4px 0 26px; }
+  .btn-gold { background: #C9A227; color: #0A1E33; }
+  .btn-gold:hover { background: #dcb63a; }
+  .book-btn { display: block; text-align: center; font-size: 16.5px; padding: 15px 18px; margin-top: 6px; }
+  .book-hours { text-align: center; color: var(--ink-soft); font-size: 13px; margin-top: 9px; }
+  .callback-box { margin-top: 20px; border-top: 1px solid var(--panel-brd); padding-top: 18px; }
+  .callback-box h4 { font-size: 15.5px; font-weight: 700; margin-bottom: 12px; }
+  /* Vertical flip cards */
+  .v-card.flip { background: transparent; border: 0; padding: 0; height: 258px; perspective: 1100px; cursor: pointer; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .flip-in { position: relative; width: 100%; height: 100%; transition: transform .55s ease; transform-style: preserve-3d; }
+  .v-card.flip.flipped .flip-in { transform: rotateY(180deg); }
+  @media (hover: hover) { .v-card.flip:hover .flip-in { transform: rotateY(180deg); } }
+  .flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; overflow: hidden; }
+  .flip-front { background: var(--panel); border: 1px solid var(--panel-brd); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .v-card.flip:hover .flip-front { border-color: rgba(110, 168, 255, .5); }
+  .flip-hint { margin-top: auto; padding-top: 12px; color: var(--blue-lt); font-weight: 700; font-size: 14px; }
+  .flip-back { transform: rotateY(180deg); background: linear-gradient(155deg, #12395e, #0A1E33); border: 1px solid rgba(201, 162, 39, .45); color: #E7EEF6; }
+  .flip-back h4 { font-size: 15px; font-weight: 800; color: #C9A227; margin-bottom: 10px; }
+  .flip-back ul { list-style: none; margin: 0; padding: 0; }
+  .flip-back li { font-size: 13.5px; line-height: 1.45; padding: 4px 0 4px 22px; position: relative; color: #D7E3F2; }
+  .flip-back li::before { content: ""; position: absolute; left: 1px; top: 9px; width: 12px; height: 7px; border-left: 3px solid #7BC47F; border-bottom: 3px solid #7BC47F; transform: rotate(-45deg); }
+  .flip-back button { margin-top: auto; align-self: flex-start; background: #C9A227; color: #0A1E33; border: 0; border-radius: 9px; padding: 10px 14px; font: inherit; font-weight: 800; font-size: 13.5px; cursor: pointer; min-height: 40px; }
+  .flip-back button:hover { background: #dcb63a; }
+  @media (prefers-reduced-motion: reduce) { .flip-in { transition: none; } }
   .v4-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
   .v4-step { background: var(--panel); border: 1px solid var(--panel-brd); border-radius: var(--radius); padding: 22px 20px; transition: transform .25s ease, border-color .25s ease; }
   .v4-step:hover { transform: translateY(-3px); border-color: rgba(110,168,255,.45); }
@@ -485,7 +508,7 @@ h1, h2, h3, p, a, li, span { overflow-wrap: break-word; }
         <div class="wrap hero-in">
           <div>
             <span class="hero-tag"><span class="pulse" aria-hidden="true"></span>US Pay-Per-Call Network</span>
-            <h1>Qualified live calls for <span class="hl">US home service companies.</span></h1>
+            <h1>Verified calls. Real customers. <span class="hl">Nationwide.</span></h1>
             <p class="lede">From our own calling floor and inbound campaigns, every call is verified first — then transferred live to your team, anywhere in the USA. Rates, buffer and payment terms are agreed in writing before the first call.</p>
             <div class="hero-ctas">
               <a class="btn btn-blue" href="#buyers">Buy Calls</a>
@@ -567,71 +590,225 @@ h1, h2, h3, p, a, li, span { overflow-wrap: break-word; }
             <p>Exclusive inbound calls and live transfers across the home services categories US contractors actually book jobs from — nationwide, geo-targeted to your service area.</p>
           </div>
           <div class="v-grid">
-            <article class="v-card">
-              <span class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M12 2l-2.2 2.2M12 2l2.2 2.2M12 22l-2.2-2.2M12 22l2.2-2.2M3.3 7l17.4 10M3.3 7 3 10M3.3 7 6 8.2M20.7 17l.3-3M20.7 17 18 15.8M20.7 7L3.3 17M20.7 7l.3 3M20.7 7 18 8.2M3.3 17l-.3-3M3.3 17 6 15.8"/></svg></span>
-              <h3>HVAC</h3>
-              <p>Heating, Ventilation &amp; Air Conditioning Repair &amp; Installation</p>
-              <button type="button" data-enquire="HVAC">Enquire about HVAC →</button>
+            <article class="v-card flip" tabindex="0" aria-label="HVAC — see how a call qualifies">
+              <div class="flip-in">
+                <div class="flip-face flip-front">
+                  <span class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M12 2l-2.2 2.2M12 2l2.2 2.2M12 22l-2.2-2.2M12 22l2.2-2.2M3.3 7l17.4 10M3.3 7 3 10M3.3 7 6 8.2M20.7 17l.3-3M20.7 17 18 15.8M20.7 7L3.3 17M20.7 7l.3 3M20.7 7 18 8.2M3.3 17l-.3-3M3.3 17 6 15.8"/></svg></span>
+                  <h3>HVAC</h3>
+                  <p>Heating, Ventilation &amp; Air Conditioning Repair &amp; Installation</p>
+                  <span class="flip-hint">See how a call qualifies →</span>
+                </div>
+                <div class="flip-face flip-back">
+                  <h4>How a HVAC call qualifies</h4>
+                  <ul>
+                    <li>Homeowner with a genuine need</li>
+                    <li>Appointment confirmed on the call</li>
+                    <li>Live transfer — 90–120s buffer, in writing</li>
+                    <li>Your service area — anywhere in the USA</li>
+                  </ul>
+                  <button type="button" data-enquire="HVAC">Enquire about HVAC →</button>
+                </div>
+              </div>
             </article>
-            <article class="v-card">
-              <span class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3.4 3.9 6 7.1 6 10.4a6 6 0 1 1-12 0C6 10.1 8.6 6.9 12 3z"/><path d="M9.2 13.6a3 3 0 0 0 2 3.3"/></svg></span>
-              <h3>Plumbing</h3>
-              <p>24/7 Emergency &amp; Residential Plumbing Services</p>
-              <button type="button" data-enquire="Plumbing">Enquire about Plumbing →</button>
+            <article class="v-card flip" tabindex="0" aria-label="Plumbing — see how a call qualifies">
+              <div class="flip-in">
+                <div class="flip-face flip-front">
+                  <span class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3.4 3.9 6 7.1 6 10.4a6 6 0 1 1-12 0C6 10.1 8.6 6.9 12 3z"/><path d="M9.2 13.6a3 3 0 0 0 2 3.3"/></svg></span>
+                  <h3>Plumbing</h3>
+                  <p>24/7 Emergency &amp; Residential Plumbing Services</p>
+                  <span class="flip-hint">See how a call qualifies →</span>
+                </div>
+                <div class="flip-face flip-back">
+                  <h4>How a Plumbing call qualifies</h4>
+                  <ul>
+                    <li>Homeowner with a genuine need</li>
+                    <li>Appointment confirmed on the call</li>
+                    <li>Live transfer — 90–120s buffer, in writing</li>
+                    <li>Your service area — anywhere in the USA</li>
+                  </ul>
+                  <button type="button" data-enquire="Plumbing">Enquire about Plumbing →</button>
+                </div>
+              </div>
             </article>
-            <article class="v-card">
-              <span class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.8 9.8V20h12.4V9.8"/><path d="M9.5 20v-5h5v5"/></svg></span>
-              <h3>Roofing</h3>
-              <p>Roof Repair, Storm Damage &amp; Full Replacement</p>
-              <button type="button" data-enquire="Roofing">Enquire about Roofing →</button>
+            <article class="v-card flip" tabindex="0" aria-label="Roofing — see how a call qualifies">
+              <div class="flip-in">
+                <div class="flip-face flip-front">
+                  <span class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.8 9.8V20h12.4V9.8"/><path d="M9.5 20v-5h5v5"/></svg></span>
+                  <h3>Roofing</h3>
+                  <p>Roof Repair, Storm Damage &amp; Full Replacement</p>
+                  <span class="flip-hint">See how a call qualifies →</span>
+                </div>
+                <div class="flip-face flip-back">
+                  <h4>How a Roofing call qualifies</h4>
+                  <ul>
+                    <li>Homeowner with a genuine need</li>
+                    <li>Appointment confirmed on the call</li>
+                    <li>Live transfer — 90–120s buffer, in writing</li>
+                    <li>Your service area — anywhere in the USA</li>
+                  </ul>
+                  <button type="button" data-enquire="Roofing">Enquire about Roofing →</button>
+                </div>
+              </div>
             </article>
-            <article class="v-card">
-              <span class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.8 22l8.7-11.5H12L13 2z"/></svg></span>
-              <h3>Electrical</h3>
-              <p>Licensed Residential &amp; Commercial Electrical Work</p>
-              <button type="button" data-enquire="Electrical">Enquire about Electrical →</button>
+            <article class="v-card flip" tabindex="0" aria-label="Electrical — see how a call qualifies">
+              <div class="flip-in">
+                <div class="flip-face flip-front">
+                  <span class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.8 22l8.7-11.5H12L13 2z"/></svg></span>
+                  <h3>Electrical</h3>
+                  <p>Licensed Residential &amp; Commercial Electrical Work</p>
+                  <span class="flip-hint">See how a call qualifies →</span>
+                </div>
+                <div class="flip-face flip-back">
+                  <h4>How a Electrical call qualifies</h4>
+                  <ul>
+                    <li>Homeowner with a genuine need</li>
+                    <li>Appointment confirmed on the call</li>
+                    <li>Live transfer — 90–120s buffer, in writing</li>
+                    <li>Your service area — anywhere in the USA</li>
+                  </ul>
+                  <button type="button" data-enquire="Electrical">Enquire about Electrical →</button>
+                </div>
+              </div>
             </article>
-            <article class="v-card">
-              <span class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.1"/><path d="M12 2.2v1.6M12 12.2v1.6M6.2 8H4.4M19.6 8h-1.8M7.9 3.9L6.8 2.8M16.1 3.9l1.1-1.1M4.5 21h15M7.8 21l1.6-5.2M16.2 21l-1.6-5.2M9.9 18.4h4.2"/></svg></span>
-              <h3>Solar</h3>
-              <p>Residential Solar Panel Consultation &amp; Installation</p>
-              <button type="button" data-enquire="Solar">Enquire about Solar →</button>
+            <article class="v-card flip" tabindex="0" aria-label="Solar — see how a call qualifies">
+              <div class="flip-in">
+                <div class="flip-face flip-front">
+                  <span class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.1"/><path d="M12 2.2v1.6M12 12.2v1.6M6.2 8H4.4M19.6 8h-1.8M7.9 3.9L6.8 2.8M16.1 3.9l1.1-1.1M4.5 21h15M7.8 21l1.6-5.2M16.2 21l-1.6-5.2M9.9 18.4h4.2"/></svg></span>
+                  <h3>Solar</h3>
+                  <p>Residential Solar Panel Consultation &amp; Installation</p>
+                  <span class="flip-hint">See how a call qualifies →</span>
+                </div>
+                <div class="flip-face flip-back">
+                  <h4>How a Solar call qualifies</h4>
+                  <ul>
+                    <li>Homeowner with a genuine need</li>
+                    <li>Appointment confirmed on the call</li>
+                    <li>Live transfer — 90–120s buffer, in writing</li>
+                    <li>Your service area — anywhere in the USA</li>
+                  </ul>
+                  <button type="button" data-enquire="Solar">Enquire about Solar →</button>
+                </div>
+              </div>
             </article>
-            <article class="v-card">
-              <span class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.6-3 8.1-7 9.4C8 19.1 5 15.6 5 11V5.6L12 3z"/><circle cx="12" cy="10.6" r="1.9"/><path d="M10.4 13.4L8.6 15.4M13.6 13.4l1.8 2M10.2 9.4L8.4 8M13.8 9.4L15.6 8"/></svg></span>
-              <h3>Pest Control</h3>
-              <p>Extermination, Termite &amp; Wildlife Control</p>
-              <button type="button" data-enquire="Pest Control">Enquire about Pest Control →</button>
+            <article class="v-card flip" tabindex="0" aria-label="Pest Control — see how a call qualifies">
+              <div class="flip-in">
+                <div class="flip-face flip-front">
+                  <span class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.6V11c0 4.6-3 8.1-7 9.4C8 19.1 5 15.6 5 11V5.6L12 3z"/><circle cx="12" cy="10.6" r="1.9"/><path d="M10.4 13.4L8.6 15.4M13.6 13.4l1.8 2M10.2 9.4L8.4 8M13.8 9.4L15.6 8"/></svg></span>
+                  <h3>Pest Control</h3>
+                  <p>Extermination, Termite &amp; Wildlife Control</p>
+                  <span class="flip-hint">See how a call qualifies →</span>
+                </div>
+                <div class="flip-face flip-back">
+                  <h4>How a Pest Control call qualifies</h4>
+                  <ul>
+                    <li>Homeowner with a genuine need</li>
+                    <li>Appointment confirmed on the call</li>
+                    <li>Live transfer — 90–120s buffer, in writing</li>
+                    <li>Your service area — anywhere in the USA</li>
+                  </ul>
+                  <button type="button" data-enquire="Pest Control">Enquire about Pest Control →</button>
+                </div>
+              </div>
             </article>
-            <article class="v-card">
-              <span class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 4.3l5 5-2.4 2.4-5-5 2.4-2.4z"/><path d="M12.6 8.6L4 17.2V20h2.8l8.6-8.6"/><path d="M13.5 3.5l7 7"/></svg></span>
-              <h3>Remodeling</h3>
-              <p>Kitchen, Bathroom &amp; Full Home Remodeling</p>
-              <button type="button" data-enquire="Remodeling">Enquire about Remodeling →</button>
+            <article class="v-card flip" tabindex="0" aria-label="Remodeling — see how a call qualifies">
+              <div class="flip-in">
+                <div class="flip-face flip-front">
+                  <span class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 4.3l5 5-2.4 2.4-5-5 2.4-2.4z"/><path d="M12.6 8.6L4 17.2V20h2.8l8.6-8.6"/><path d="M13.5 3.5l7 7"/></svg></span>
+                  <h3>Remodeling</h3>
+                  <p>Kitchen, Bathroom &amp; Full Home Remodeling</p>
+                  <span class="flip-hint">See how a call qualifies →</span>
+                </div>
+                <div class="flip-face flip-back">
+                  <h4>How a Remodeling call qualifies</h4>
+                  <ul>
+                    <li>Homeowner with a genuine need</li>
+                    <li>Appointment confirmed on the call</li>
+                    <li>Live transfer — 90–120s buffer, in writing</li>
+                    <li>Your service area — anywhere in the USA</li>
+                  </ul>
+                  <button type="button" data-enquire="Remodeling">Enquire about Remodeling →</button>
+                </div>
+              </div>
             </article>
-            <article class="v-card">
-              <span class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/></svg></span>
-              <h3>Windows &amp; Doors</h3>
-              <p>Energy-Efficient Window &amp; Door Replacement</p>
-              <button type="button" data-enquire="Windows &amp; Doors">Enquire about Windows &amp; Doors →</button>
+            <article class="v-card flip" tabindex="0" aria-label="Windows &amp; Doors — see how a call qualifies">
+              <div class="flip-in">
+                <div class="flip-face flip-front">
+                  <span class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/></svg></span>
+                  <h3>Windows &amp; Doors</h3>
+                  <p>Energy-Efficient Window &amp; Door Replacement</p>
+                  <span class="flip-hint">See how a call qualifies →</span>
+                </div>
+                <div class="flip-face flip-back">
+                  <h4>How a Windows &amp; Doors call qualifies</h4>
+                  <ul>
+                    <li>Homeowner with a genuine need</li>
+                    <li>Appointment confirmed on the call</li>
+                    <li>Live transfer — 90–120s buffer, in writing</li>
+                    <li>Your service area — anywhere in the USA</li>
+                  </ul>
+                  <button type="button" data-enquire="Windows &amp; Doors">Enquire about Windows &amp; Doors →</button>
+                </div>
+              </div>
             </article>
-            <article class="v-card">
-              <span class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M2 10c2.6-2.6 5.2-2.6 7.8 0s5.2 2.6 7.8 0c1.5-1.5 3-2 4.4-1.4M2 17c2.6-2.6 5.2-2.6 7.8 0s5.2 2.6 7.8 0c1.5-1.5 3-2 4.4-1.4"/><path d="M12 2.6c1.5 1.8 2.4 3 2.4 4.2a2.4 2.4 0 1 1-4.8 0c0-1.2.9-2.4 2.4-4.2z"/></svg></span>
-              <h3>Water Damage</h3>
-              <p>Emergency Flood Restoration &amp; Mold Mitigation</p>
-              <button type="button" data-enquire="Water Damage">Enquire about Water Damage →</button>
+            <article class="v-card flip" tabindex="0" aria-label="Water Damage — see how a call qualifies">
+              <div class="flip-in">
+                <div class="flip-face flip-front">
+                  <span class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M2 10c2.6-2.6 5.2-2.6 7.8 0s5.2 2.6 7.8 0c1.5-1.5 3-2 4.4-1.4M2 17c2.6-2.6 5.2-2.6 7.8 0s5.2 2.6 7.8 0c1.5-1.5 3-2 4.4-1.4"/><path d="M12 2.6c1.5 1.8 2.4 3 2.4 4.2a2.4 2.4 0 1 1-4.8 0c0-1.2.9-2.4 2.4-4.2z"/></svg></span>
+                  <h3>Water Damage</h3>
+                  <p>Emergency Flood Restoration &amp; Mold Mitigation</p>
+                  <span class="flip-hint">See how a call qualifies →</span>
+                </div>
+                <div class="flip-face flip-back">
+                  <h4>How a Water Damage call qualifies</h4>
+                  <ul>
+                    <li>Homeowner with a genuine need</li>
+                    <li>Appointment confirmed on the call</li>
+                    <li>Live transfer — 90–120s buffer, in writing</li>
+                    <li>Your service area — anywhere in the USA</li>
+                  </ul>
+                  <button type="button" data-enquire="Water Damage">Enquire about Water Damage →</button>
+                </div>
+              </div>
             </article>
-            <article class="v-card">
-              <span class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 21V6.5L12 3l8 3.5V21"/><path d="M6.8 21v-9.5h10.4V21M6.8 15h10.4M6.8 18.2h10.4M10.8 13h2.4"/></svg></span>
-              <h3>Garage Door</h3>
-              <p>Garage Door Repair, Springs &amp; Opener Installation</p>
-              <button type="button" data-enquire="Garage Door">Enquire about Garage Door →</button>
+            <article class="v-card flip" tabindex="0" aria-label="Garage Door — see how a call qualifies">
+              <div class="flip-in">
+                <div class="flip-face flip-front">
+                  <span class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 21V6.5L12 3l8 3.5V21"/><path d="M6.8 21v-9.5h10.4V21M6.8 15h10.4M6.8 18.2h10.4M10.8 13h2.4"/></svg></span>
+                  <h3>Garage Door</h3>
+                  <p>Garage Door Repair, Springs &amp; Opener Installation</p>
+                  <span class="flip-hint">See how a call qualifies →</span>
+                </div>
+                <div class="flip-face flip-back">
+                  <h4>How a Garage Door call qualifies</h4>
+                  <ul>
+                    <li>Homeowner with a genuine need</li>
+                    <li>Appointment confirmed on the call</li>
+                    <li>Live transfer — 90–120s buffer, in writing</li>
+                    <li>Your service area — anywhere in the USA</li>
+                  </ul>
+                  <button type="button" data-enquire="Garage Door">Enquire about Garage Door →</button>
+                </div>
+              </div>
             </article>
-            <article class="v-card">
-              <span class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4.6"/><path d="M11.4 11.6L20 3M16.8 6.2l3 3M14 9l2.4 2.4"/></svg></span>
-              <h3>Locksmith</h3>
-              <p>24/7 Emergency Lockout &amp; Residential Security</p>
-              <button type="button" data-enquire="Locksmith">Enquire about Locksmith →</button>
+            <article class="v-card flip" tabindex="0" aria-label="Locksmith — see how a call qualifies">
+              <div class="flip-in">
+                <div class="flip-face flip-front">
+                  <span class="v-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4.6"/><path d="M11.4 11.6L20 3M16.8 6.2l3 3M14 9l2.4 2.4"/></svg></span>
+                  <h3>Locksmith</h3>
+                  <p>24/7 Emergency Lockout &amp; Residential Security</p>
+                  <span class="flip-hint">See how a call qualifies →</span>
+                </div>
+                <div class="flip-face flip-back">
+                  <h4>How a Locksmith call qualifies</h4>
+                  <ul>
+                    <li>Homeowner with a genuine need</li>
+                    <li>Appointment confirmed on the call</li>
+                    <li>Live transfer — 90–120s buffer, in writing</li>
+                    <li>Your service area — anywhere in the USA</li>
+                  </ul>
+                  <button type="button" data-enquire="Locksmith">Enquire about Locksmith →</button>
+                </div>
+              </div>
             </article>
           </div>
         </div>
@@ -686,59 +863,52 @@ h1, h2, h3, p, a, li, span { overflow-wrap: break-word; }
               <li><b>No middleman markup</b> — deal direct with the network</li>
             </ul>
           </div>
-          <form class="app" id="buyerForm">
-            <h3>We Want to Buy Calls</h3>
-            <p class="hint">Tell us where you want calls. Submitting sends your inquiry straight to our team — we reply by email or WhatsApp.</p>
-            <div class="two-fields">
-              <div class="field">
-                <label for="bName">Full Name *</label>
-                <input id="bName" name="fullName" type="text" autocomplete="name" required />
-              </div>
-              <div class="field">
-                <label for="bCompany">Company Name *</label>
-                <input id="bCompany" name="company" type="text" autocomplete="organization" required />
+          <div class="app book-panel">
+            <h3>Talk to Us Before the First Call</h3>
+            <p class="hint">Rates, buffer and payment terms — everything agreed in writing first. Pick a time that suits you, or ask us to call you back.</p>
+            <a class="btn btn-gold book-btn" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3CiGQoTurhcub6nPSKdPRkJf4oLnHPjZN1zSprDVvzTZkonQD0OEgGxCFiDhV1XW7SWgam1Txx" target="_blank" rel="noopener">Book a Call — 30 min</a>
+            <p class="book-hours">Mon–Fri · 8:00 AM–5:00 PM Eastern · Google Meet</p>
+            <div class="callback-box">
+              <h4>Or Request a Callback</h4>
+              <form id="callbackForm">
+                <div class="field">
+                  <label for="cName">Full Name *</label>
+                  <input id="cName" name="fullName" type="text" autocomplete="name" required />
+                </div>
+                <div class="field">
+                  <label for="cPhone">Phone Number *</label>
+                  <input id="cPhone" name="phone" type="tel" autocomplete="tel" required />
+                </div>
+                <div class="field">
+                  <label for="cVertical">Vertical</label>
+                  <select id="cVertical" name="vertical">
+                    <option>HVAC</option>
+                    <option>Plumbing</option>
+                    <option>Roofing</option>
+                    <option>Electrical</option>
+                    <option>Solar</option>
+                    <option>Pest Control</option>
+                    <option>Remodeling</option>
+                    <option>Windows &amp; Doors</option>
+                    <option>Water Damage</option>
+                    <option>Garage Door</option>
+                    <option>Locksmith</option>
+                  </select>
+                </div>
+                <div class="submit-row">
+                  <button class="btn btn-blue" type="submit">Request Callback</button>
+                </div>
+              </form>
+              <div class="form-note" id="callbackNote" role="status">
+                <span id="callbackNoteMsg"><b>Thank you — your callback request has been sent</b> to our team at <b>apexcallsolutions.pk@gmail.com</b>. We'll call you back shortly.</span> If you don't hear from us within one business day, copy your request below and email it to us, or message us on WhatsApp.
+                <div class="row">
+                  <button class="btn btn-ghost btn-small" type="button" id="callbackCopy">Copy Request Text</button>
+                  <a class="btn btn-wa btn-small" href="https://wa.me/923163909916" target="_blank" rel="noopener">WhatsApp Us Instead</a>
+                </div>
+                <p class="copy-note" id="callbackCopyNote" aria-live="polite"></p>
               </div>
             </div>
-            <div class="field">
-              <label for="bWebsite">Company Website URL</label>
-              <input id="bWebsite" name="website" type="url" inputmode="url" placeholder="https://yourcompany.com" />
-            </div>
-            <div class="two-fields">
-              <div class="field">
-                <label for="bEmail">Business Email *</label>
-                <input id="bEmail" name="email" type="email" autocomplete="email" required />
-              </div>
-              <div class="field">
-                <label for="bPhone">Phone Number *</label>
-                <input id="bPhone" name="phone" type="tel" autocomplete="tel" required />
-              </div>
-            </div>
-            <fieldset class="field">
-              <legend>Target Verticals</legend>
-              <div class="vchecks" id="buyerVerticals"></div>
-            </fieldset>
-            <div class="two-fields">
-              <div class="field">
-                <label for="bStates">Target States / ZIP Codes *</label>
-                <input id="bStates" name="states" type="text" placeholder="e.g. TX statewide, or ZIP 75001–75209" required />
-              </div>
-              <div class="field">
-                <label for="bVolume">Desired Daily Call Volume</label>
-                <input id="bVolume" name="volume" type="text" inputmode="numeric" placeholder="e.g. 30 calls/day" />
-              </div>
-            </div>
-            <div class="submit-row">
-              <button class="btn btn-blue" type="submit">Request Buyer Account</button>
-            </div>
-            <div class="form-note" id="buyerNote" role="status">
-              <span id="buyerNoteMsg"><b>Thank you — your inquiry has been sent</b> to our team at <b>apexcallsolutions.pk@gmail.com</b>. We'll get back to you shortly.</span> If you don't hear from us within one business day, copy your inquiry below and email it to us, or message us on WhatsApp.
-              <div class="row">
-                <button class="btn btn-ghost btn-small" type="button" id="buyerCopy">Copy Inquiry Text</button>
-                <a class="btn btn-wa btn-small" href="https://wa.me/923163909916" target="_blank" rel="noopener">WhatsApp Us Instead</a>
-              </div>
-              <p class="copy-note" id="buyerCopyNote" aria-live="polite"></p>
-            </div>
-          </form>
+          </div>
         </div>
       </section>
 
@@ -1305,7 +1475,6 @@ h1, h2, h3, p, a, li, span { overflow-wrap: break-word; }
             box.appendChild(label);
           });
         }
-        buildChecks("buyerVerticals", "bVerticals");
         buildChecks("pubVerticals", "pVerticals");
 
         function checkedValues(name) {
@@ -1342,41 +1511,35 @@ h1, h2, h3, p, a, li, span { overflow-wrap: break-word; }
           }).then(function (r) { if (r.ok) { onOk(); } else { onFail(); } })
             .catch(function () { onFail(); });
         }
-        var lastBuyerText = "", lastPubText = "";
+        var lastCallbackText = "", lastPubText = "";
 
-        document.getElementById("buyerForm").addEventListener("submit", function (e) {
+        document.getElementById("callbackForm").addEventListener("submit", function (e) {
           e.preventDefault();
-          var verts = checkedValues("bVerticals");
           var lines = [
-            "New Buyer Account Request — via apexcallsolutions website",
+            "New Callback Request — via apexcallsolutions website",
             "",
-            "Full Name: " + val("bName"),
-            "Company Name: " + val("bCompany"),
-            "Company Website: " + (val("bWebsite") || "—"),
-            "Business Email: " + val("bEmail"),
-            "Phone Number: " + val("bPhone"),
-            "Target Verticals: " + (verts.length ? verts.join(", ") : "—"),
-            "Target States / ZIP Codes: " + val("bStates"),
-            "Desired Daily Call Volume: " + (val("bVolume") || "—")
+            "Full Name: " + val("cName"),
+            "Phone Number: " + val("cPhone"),
+            "Vertical: " + val("cVertical")
           ];
-          var subject = "Buyer Account Request — " + val("bCompany");
-          lastBuyerText = "Subject: " + subject + "\n\n" + lines.join("\n");
-          var bForm = document.getElementById("buyerForm");
-          var bBtn = bForm.querySelector("button[type='submit']");
-          var bBtnText = bBtn.textContent;
-          bBtn.disabled = true; bBtn.textContent = "Sending…";
-          submitForm(subject, lines, val("bEmail"), function () {
-            document.getElementById("buyerNote").classList.add("show");
-            bForm.reset();
-            bBtn.disabled = false; bBtn.textContent = bBtnText;
+          var subject = "Callback Request — " + val("cName");
+          lastCallbackText = "Subject: " + subject + "\n\n" + lines.join("\n");
+          var cForm = document.getElementById("callbackForm");
+          var cBtn = cForm.querySelector("button[type='submit']");
+          var cBtnText = cBtn.textContent;
+          cBtn.disabled = true; cBtn.textContent = "Sending…";
+          submitForm(subject, lines, "", function () {
+            document.getElementById("callbackNote").classList.add("show");
+            cForm.reset();
+            cBtn.disabled = false; cBtn.textContent = cBtnText;
           }, function () {
-            document.getElementById("buyerNoteMsg").innerHTML = "<b>Sorry — the form could not be sent automatically.</b> Please copy your inquiry below and email it to us, or message us on WhatsApp — we'll take it from there.";
-            document.getElementById("buyerNote").classList.add("show");
-            bBtn.disabled = false; bBtn.textContent = bBtnText;
+            document.getElementById("callbackNoteMsg").innerHTML = "<b>Sorry — the request could not be sent automatically.</b> Please copy your request below and email it to us, or message us on WhatsApp — we'll take it from there.";
+            document.getElementById("callbackNote").classList.add("show");
+            cBtn.disabled = false; cBtn.textContent = cBtnText;
           });
         });
-        document.getElementById("buyerCopy").addEventListener("click", function () {
-          copyText(lastBuyerText, document.getElementById("buyerCopyNote"), "Inquiry copied — paste it into an email to " + EMAIL + ".");
+        document.getElementById("callbackCopy").addEventListener("click", function () {
+          copyText(lastCallbackText, document.getElementById("callbackCopyNote"), "Request copied — paste it into an email to " + EMAIL + ".");
         });
 
         document.getElementById("pubForm").addEventListener("submit", function (e) {
@@ -1451,15 +1614,25 @@ h1, h2, h3, p, a, li, span { overflow-wrap: break-word; }
           copyText(lastTeamText, document.getElementById("teamCopyNote"), "Application copied — paste it into an email to " + EMAIL + ".");
         });
 
+        /* ---- Vertical flip cards (tap / keyboard) ---- */
+        document.querySelectorAll(".v-card.flip").forEach(function (card) {
+          card.addEventListener("click", function (e) {
+            if (e.target.closest("[data-enquire]")) return;
+            card.classList.toggle("flipped");
+          });
+          card.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.classList.toggle("flipped"); }
+          });
+        });
+
         /* ---- Vertical card enquire shortcuts ---- */
         document.querySelectorAll("[data-enquire]").forEach(function (btn) {
           btn.addEventListener("click", function () {
             var v = btn.getAttribute("data-enquire");
-            document.querySelectorAll("input[name='bVerticals']").forEach(function (c) {
-              if (c.value === v) c.checked = true;
-            });
+            var sel = document.getElementById("cVertical");
+            if (sel) sel.value = v;
             document.getElementById("buyers").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
-            document.getElementById("bName").focus({ preventScroll: true });
+            document.getElementById("cName").focus({ preventScroll: true });
           });
         });
 
