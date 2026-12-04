@@ -911,7 +911,80 @@ h1, h2, h3, p, a, li, span { overflow-wrap: break-word; }
               <p>Dialer, VoIP, leads, call tracking and training are provided by Apex. Payment terms are shared in writing before you start.</p>
             </article>
           </div>
-          <p class="v4-note v4-reveal">Have your own team? Run your own business with it — zero investment. We provide the dialer, VoIP, leads, tracking and full setup; your team only makes the calls. Share your CV: <a href="mailto:apexcallsolutions.pk@gmail.com">apexcallsolutions.pk@gmail.com</a></p>
+          <form class="app" id="teamForm" style="margin-top:34px;">
+            <h3>Apply to Join the Team</h3>
+            <p class="hint">Fill this in and it comes straight to our team.</p>
+            <div class="two-fields">
+              <div class="field">
+                <label for="tName">Full Name *</label>
+                <input id="tName" name="fullName" type="text" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="tCity">City *</label>
+                <input id="tCity" name="city" type="text" required />
+              </div>
+            </div>
+            <div class="two-fields">
+              <div class="field">
+                <label for="tEmail">Email Address *</label>
+                <input id="tEmail" name="email" type="email" autocomplete="email" required />
+              </div>
+              <div class="field">
+                <label for="tPhone">WhatsApp Number *</label>
+                <input id="tPhone" name="whatsapp" type="tel" autocomplete="tel" required />
+              </div>
+            </div>
+            <div class="two-fields">
+              <div class="field">
+                <label for="tRole">Applying As *</label>
+                <select id="tRole" name="role" required>
+                  <option value="Calling Agent">Calling Agent</option>
+                  <option value="Team Owner">Team Owner (I have my own team)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tTeamSize">Team Size (team owners only)</label>
+                <input id="tTeamSize" name="teamSize" type="text" inputmode="numeric" placeholder="e.g. 5 agents" />
+              </div>
+            </div>
+            <div class="two-fields">
+              <div class="field">
+                <label for="tExp">Calling Experience *</label>
+                <select id="tExp" name="experience" required>
+                  <option value="Less than 1 year">Less than 1 year</option>
+                  <option value="1-3 years">1–3 years</option>
+                  <option value="3+ years">3+ years</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tEnglish">English Level *</label>
+                <select id="tEnglish" name="english" required>
+                  <option value="Basic">Basic</option>
+                  <option value="Good">Good</option>
+                  <option value="Fluent">Fluent</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="tWork">Work Preference *</label>
+              <select id="tWork" name="workPreference" required>
+                <option value="Work From Home">Work From Home</option>
+                <option value="Lahore Office">Lahore Office</option>
+              </select>
+            </div>
+            <div class="submit-row">
+              <button class="btn btn-blue" type="submit">Submit Application</button>
+            </div>
+            <div class="form-note" id="teamNote" role="status">
+              <span id="teamNoteMsg"><b>Thank you — your application has been sent</b> to our team at <b>apexcallsolutions.pk@gmail.com</b>. We'll get back to you shortly.</span> If you don't hear from us within one business day, copy your application below and email it to us, or message us on WhatsApp.
+              <div class="row">
+                <button class="btn btn-ghost btn-small" type="button" id="teamCopy">Copy Application Text</button>
+                <a class="btn btn-wa btn-small" href="https://wa.me/923163909916" target="_blank" rel="noopener">WhatsApp Us Instead</a>
+              </div>
+              <p class="copy-note" id="teamCopyNote" aria-live="polite"></p>
+            </div>
+          </form>
+          <p class="v4-note v4-reveal">Have your own team? Run your own business with it — zero investment. We provide the dialer, VoIP, leads, tracking and full setup; your team only makes the calls — just choose "Team Owner" in the form above.</p>
         </div>
       </section>
 
@@ -1331,6 +1404,42 @@ h1, h2, h3, p, a, li, span { overflow-wrap: break-word; }
         });
         document.getElementById("pubCopy").addEventListener("click", function () {
           copyText(lastPubText, document.getElementById("pubCopyNote"), "Application copied — paste it into an email to " + EMAIL + ".");
+        });
+
+        var lastTeamText = "";
+        document.getElementById("teamForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var lines = [
+            "New Team Application — via apexcallsolutions website",
+            "",
+            "Full Name: " + val("tName"),
+            "City: " + val("tCity"),
+            "Email Address: " + val("tEmail"),
+            "WhatsApp Number: " + val("tPhone"),
+            "Applying As: " + val("tRole"),
+            "Team Size: " + (val("tTeamSize") || "—"),
+            "Calling Experience: " + val("tExp"),
+            "English Level: " + val("tEnglish"),
+            "Work Preference: " + val("tWork")
+          ];
+          var subject = "Team Application — " + val("tName");
+          lastTeamText = "Subject: " + subject + "\n\n" + lines.join("\n");
+          var tForm = document.getElementById("teamForm");
+          var tBtn = tForm.querySelector("button[type='submit']");
+          var tBtnText = tBtn.textContent;
+          tBtn.disabled = true; tBtn.textContent = "Sending…";
+          submitForm(subject, lines, val("tEmail"), function () {
+            document.getElementById("teamNote").classList.add("show");
+            tForm.reset();
+            tBtn.disabled = false; tBtn.textContent = tBtnText;
+          }, function () {
+            document.getElementById("teamNoteMsg").innerHTML = "<b>Sorry — the form could not be sent automatically.</b> Please copy your application below and email it to us, or message us on WhatsApp — we'll take it from there.";
+            document.getElementById("teamNote").classList.add("show");
+            tBtn.disabled = false; tBtn.textContent = tBtnText;
+          });
+        });
+        document.getElementById("teamCopy").addEventListener("click", function () {
+          copyText(lastTeamText, document.getElementById("teamCopyNote"), "Application copied — paste it into an email to " + EMAIL + ".");
         });
 
         /* ---- Vertical card enquire shortcuts ---- */
