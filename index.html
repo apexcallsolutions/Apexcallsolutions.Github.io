@@ -137,9 +137,12 @@
         border-bottom: 1px solid rgba(255, 255, 255, .06);
       }
       .hero-in {
-        position: relative; display: grid; grid-template-columns: 1.02fr .98fr; gap: 52px;
-        padding: 66px 0 74px; align-items: center;
+        position: relative; display: grid; grid-template-columns: minmax(0, 660px); gap: 52px;
+        padding: 72px 0 80px; align-items: center;
       }
+      .hero-globe { position: absolute; right: -70px; top: 50%; transform: translateY(-50%); opacity: .22; pointer-events: none; }
+      @media (max-width: 700px) { .hero-globe { opacity: .12; right: -120px; } }
+      .hero-stats-line { border-top: 1px solid rgba(255,255,255,.08); margin-top: 36px; padding-top: 16px; color: var(--ink-faint); font-size: 13.5px; font-weight: 600; letter-spacing: .3px; }
       .hero-tag {
         display: inline-flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700;
         letter-spacing: 1.4px; text-transform: uppercase; color: var(--green-lt);
@@ -476,21 +479,24 @@ h1, h2, h3, p, a, li, span { overflow-wrap: break-word; }
     <main>
       <!-- ============ HERO ============ -->
       <div class="hero" id="home">
+        <canvas id="heroGlobe" class="hero-globe" width="340" height="340" aria-hidden="true"></canvas>
         <div class="wrap hero-in">
           <div>
             <span class="hero-tag"><span class="pulse" aria-hidden="true"></span>US Pay-Per-Call Network</span>
-            <h1>Exclusive, High-Intent Inbound Calls for <span class="hl">US Home Service Businesses.</span></h1>
-            <p class="lede">We connect vetted, TCPA-compliant traffic partners with direct US contractors and enterprise buyers through real-time, geo-targeted call routing.</p>
+            <h1>Qualified live calls for <span class="hl">US home service companies.</span></h1>
+            <p class="lede">Every call is verified on our own floor first, then transferred live to your team — rates, buffer and payment terms are agreed in writing before the first call.</p>
             <div class="hero-ctas">
-              <a class="btn btn-blue" href="#buyers">We Want to Buy Calls</a>
-              <a class="btn btn-outline" href="#publishers">We Want to Sell Calls</a>
+              <a class="btn btn-blue" href="#buyers">Buy Calls</a>
+              <a class="btn btn-outline" href="#publishers">Sell Your Calls</a>
             </div>
-            <div class="hero-points">
-              <span><svg viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>100% exclusive calls</span>
-              <span><svg viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>TCPA &amp; DNC compliant</span>
-              <span><svg viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Nationwide USA coverage</span>
-            </div>
+            <div class="hero-stats-line">11 verticals&ensp;·&ensp;50 states&ensp;·&ensp;90-second buffer</div>
           </div>
+
+        </div>
+      </div>
+
+      <section class="block" style="padding-top:48px;padding-bottom:0;">
+        <div class="wrap" style="max-width:880px;">
           <div class="dash-scene">
             <div class="dash" id="dashCard">
               <div class="dash-head">
@@ -520,7 +526,7 @@ h1, h2, h3, p, a, li, span { overflow-wrap: break-word; }
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
       <!-- ============ TRUST PILLARS ============ -->
       <section class="block" id="pillars" style="padding-top:56px;">
@@ -1537,5 +1543,52 @@ h1, h2, h3, p, a, li, span { overflow-wrap: break-word; }
         }
       })();
     </script>
-  </body>
+  
+  <script>
+  (function () {
+    var cv = document.getElementById('heroGlobe');
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d');
+    var W = cv.width, H = cv.height, cx = W / 2, cy = H / 2, R = 128;
+    var pts = [], N = 340, ga = Math.PI * (3 - Math.sqrt(5)), i, y, rad, th;
+    for (i = 0; i < N; i++) {
+      y = 1 - (i / (N - 1)) * 2; rad = Math.sqrt(1 - y * y); th = ga * i;
+      pts.push({ x: Math.cos(th) * rad, y: y, z: Math.sin(th) * rad, gold: false });
+    }
+    [[0.2, 0.5], [-0.5, 0.35], [0.65, -0.1], [-0.15, -0.45]].forEach(function (c) {
+      var yy = c[1], rr = Math.sqrt(Math.max(0, 1 - yy * yy));
+      pts.push({ x: rr * Math.cos(c[0] * 3), y: yy, z: rr * Math.sin(c[0] * 3), gold: true });
+    });
+    var ang = 0, running = true;
+    function frame() {
+      ctx.clearRect(0, 0, W, H);
+      ang += 0.004;
+      var ca = Math.cos(ang), sa = Math.sin(ang);
+      var proj = pts.map(function (p) {
+        var x = p.x * ca - p.z * sa, z = p.x * sa + p.z * ca;
+        return { x: x, y: p.y, z: z, gold: p.gold };
+      });
+      proj.sort(function (a, b) { return a.z - b.z; });
+      proj.forEach(function (p) {
+        var depth = (p.z + 1) / 2, sx = cx + p.x * R, sy = cy + p.y * R;
+        if (p.gold) { ctx.fillStyle = 'rgba(245,193,92,' + (0.3 + depth * 0.7) + ')'; ctx.beginPath(); ctx.arc(sx, sy, 3, 0, Math.PI * 2); ctx.fill(); }
+        else { ctx.fillStyle = 'rgba(110,168,255,' + (0.06 + depth * 0.4) + ')'; ctx.beginPath(); ctx.arc(sx, sy, 1.2 + depth * 1.0, 0, Math.PI * 2); ctx.fill(); }
+      });
+      if (running) requestAnimationFrame(frame);
+    }
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { frame(); running = false; }
+    else {
+      requestAnimationFrame(frame);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          var vis = entries[0].isIntersecting;
+          if (vis && !running) { running = true; requestAnimationFrame(frame); }
+          if (!vis) running = false;
+        }).observe(cv);
+      }
+    }
+  })();
+  </script>
+</body>
 </html>
